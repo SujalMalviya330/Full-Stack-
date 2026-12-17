@@ -128,157 +128,160 @@
 // MAIN END-------------------
 
 // ----------------------------------------------------
-let editingTask = null;
+//*****************last comment ****************/
+// let editingTask = null;
 
-function addTask() {
-    const taskInput = document.getElementById("taskInput");
-    const newTask = taskInput.value.trim();
+// function addTask() {
+//     const taskInput = document.getElementById("taskInput");
+//     const newTask = taskInput.value.trim();
 
-    if (newTask === "") {
-        alert("Please enter a task!");
-        return;
-    }
+//     if (newTask === "") {
+//         alert("Please enter a task!");
+//         return;
+//     }
 
-    if (editingTask !== null) {
-        editingTask.querySelector("span").textContent = newTask;
+//     if (editingTask !== null) {
+//         editingTask.querySelector("span").textContent = newTask;
 
-        editingTask = null;
-        document.getElementById("addTask").textContent = "Add Task";
+//         editingTask = null;
+//         document.getElementById("addTask").textContent = "Add Task";
 
-        taskInput.value = "";
-        updateCount();
-        return;
-    }
+//         taskInput.value = "";
+//         updateCount();
+//         return;
+//     }
 
     
-    const LI = document.createElement("li");
+//     const LI = document.createElement("li");
 
-    LI.classList.add(
-        "p-3",
-        "d-flex",
-        "justify-content-between",
-        "align-items-center",
-        "border-bottom"
-    );
+//     LI.classList.add(
+//         "p-3",
+//         "d-flex",
+//         "justify-content-between",
+//         "align-items-center",
+//         "border-bottom"
+//     );
 
-    const LI_DIV = document.createElement("div");
+//     const LI_DIV = document.createElement("div");
 
-    LI_DIV.classList.add(
-        "d-flex",
-        "align-items-center",
-        "gap-2"
-    );
+//     LI_DIV.classList.add(
+//         "d-flex",
+//         "align-items-center",
+//         "gap-2"
+//     );
 
-    const PH = document.createElement("input");
+//     const PH = document.createElement("input");
 
-    PH.type = "checkbox";
+//     PH.type = "checkbox";
 
-    PH.classList.add(
-        "form-check-input",
-        "border-primary",
-        "me-2"
-    );
+//     PH.classList.add(
+//         "form-check-input",
+//         "border-primary",
+//         "me-2"
+//     );
 
-    PH.addEventListener("change", updateCount);
+//     PH.addEventListener("change", updateCount);
 
-    const SPAN = document.createElement("span");
+//     const SPAN = document.createElement("span");
 
-    SPAN.textContent = newTask;
+//     SPAN.textContent = newTask;
 
-    PH.addEventListener("change", function () {
-        SPAN.classList.toggle(
-            "text-decoration-line-through",
-            PH.checked
-        );
+//     PH.addEventListener("change", function () {
+//         SPAN.classList.toggle(
+//             "text-decoration-line-through",
+//             PH.checked
+//         );
 
-        SPAN.classList.toggle("text-secondary", PH.checked);
-    });
+//         SPAN.classList.toggle("text-secondary", PH.checked);
+//     });
 
-    LI_DIV.append(PH, SPAN);
+//     LI_DIV.append(PH, SPAN);
 
-    const DIV = document.createElement("div");
+//     const DIV = document.createElement("div");
 
-    DIV.classList.add("d-flex", "gap-2");
+//     DIV.classList.add("d-flex", "gap-2");
 
-    const BUTTON_EDIT = document.createElement("button");
+//     const BUTTON_EDIT = document.createElement("button");
 
-    BUTTON_EDIT.classList.add("btn", "btn-primary", "btn-sm");
+//     BUTTON_EDIT.classList.add("btn", "btn-primary", "btn-sm");
 
-    BUTTON_EDIT.textContent = "Edit";
+//     BUTTON_EDIT.textContent = "Edit";
 
-    BUTTON_EDIT.onclick = function () {
-        taskInput.value = SPAN.textContent;
+//     BUTTON_EDIT.onclick = function () {
+//         taskInput.value = SPAN.textContent;
 
-        editingTask = LI;
+//         editingTask = LI;
 
-        document.getElementById("addTask").textContent = "Update Task";
+//         document.getElementById("addTask").textContent = "Update Task";
 
-        taskInput.focus();
-    };
+//         taskInput.focus();
+//     };
 
-    const BUTTON_DELETE = document.createElement("button");
+//     const BUTTON_DELETE = document.createElement("button");
 
-    BUTTON_DELETE.classList.add("btn", "btn-danger", "btn-sm");
+//     BUTTON_DELETE.classList.add("btn", "btn-danger", "btn-sm");
 
-    BUTTON_DELETE.textContent = "Delete";
+//     BUTTON_DELETE.textContent = "Delete";
 
-    BUTTON_DELETE.onclick = function () {
-        if (editingTask === LI) {
-            editingTask = null;
+//     BUTTON_DELETE.onclick = function () {
+//         if (editingTask === LI) {
+//             editingTask = null;
 
-            document.getElementById("addTask").textContent = "Add Task";
+//             document.getElementById("addTask").textContent = "Add Task";
 
-            taskInput.value = "";
-        }
+//             taskInput.value = "";
+//         }
 
-        LI.remove();
+//         LI.remove();
 
-        updateCount();
-    };
+//         updateCount();
+//     };
 
-    DIV.append(BUTTON_EDIT, BUTTON_DELETE);
+//     DIV.append(BUTTON_EDIT, BUTTON_DELETE);
 
-    LI.append(LI_DIV, DIV);
+//     LI.append(LI_DIV, DIV);
 
-    document.getElementById("taskList").appendChild(LI);
+//     document.getElementById("taskList").appendChild(LI);
 
-    taskInput.value = "";
+//     taskInput.value = "";
 
-    updateCount();
-}
+//     updateCount();
+// }
 
-function updateCount() {
-    const taskList = document.getElementById("taskList");
+// function updateCount() {
+//     const taskList = document.getElementById("taskList");
 
-    const allTasks = taskList.querySelectorAll("li");
+//     const allTasks = taskList.querySelectorAll("li");
 
-    const completedTasks = taskList.querySelectorAll(
-        'input[type="checkbox"]:checked'
-    );
+//     const completedTasks = taskList.querySelectorAll(
+//         'input[type="checkbox"]:checked'
+//     );
 
-    const total = allTasks.length;
+//     const total = allTasks.length;
 
-    const completed = completedTasks.length;
+//     const completed = completedTasks.length;
 
-    const pending = total - completed;
+//     const pending = total - completed;
 
-    document.getElementById("totalTask").textContent = total;
+//     document.getElementById("totalTask").textContent = total;
 
-    document.getElementById("complete").textContent = completed;
+//     document.getElementById("complete").textContent = completed;
 
-    document.getElementById("pending").textContent = pending;
-}
+//     document.getElementById("pending").textContent = pending;
+// }
 
-document.getElementById("taskInput").addEventListener(
-    "keydown",
-    function (event) {
-        if (event.key === "Enter") {
-            addTask();
-        }
-    }
-);
+// document.getElementById("taskInput").addEventListener(
+//     "keydown",
+//     function (event) {
+//         if (event.key === "Enter") {
+//             addTask();
+//         }
+//     }
+// );
 
-updateCount();
+// updateCount();
+
+//*************************** */
 
 // ------------------------------------------------
 // function addTask() {
@@ -317,4 +320,271 @@ updateCount();
 //     document.getElementById("taskList").appendChild(LI);
 //     document.getElementById("taskInput").value = "";
 // }
+
+
+
+
+
+
+
+
+
+
+let editingTask = null;
+
+// Add Task Function
+function addTask() {
+
+    const taskInput = document.getElementById("taskInput");
+    const newTask = taskInput.value.trim();
+
+    if (newTask === "") {
+        alert("Please enter a task!");
+        return;
+    }
+
+    // Update Existing Task
+    if (editingTask !== null) {
+
+        editingTask.querySelector("span").textContent = newTask;
+
+        editingTask = null;
+
+        document.getElementById("addTask").textContent = "Add Task";
+
+        taskInput.value = "";
+
+        saveTasks();
+        updateCount();
+
+        return;
+    }
+
+    // Create LI
+    const LI = document.createElement("li");
+
+    LI.classList.add(
+        "p-3",
+        "d-flex",
+        "justify-content-between",
+        "align-items-center",
+        "border-bottom"
+    );
+
+    // Create Inner DIV
+    const LI_DIV = document.createElement("div");
+
+    LI_DIV.classList.add(
+        "d-flex",
+        "align-items-center",
+        "gap-2"
+    );
+
+    // Create Checkbox
+    const PH = document.createElement("input");
+
+    PH.type = "checkbox";
+
+    PH.classList.add(
+        "form-check-input",
+        "border-primary",
+        "me-2"
+    );
+
+    // Create Span
+    const SPAN = document.createElement("span");
+
+    SPAN.textContent = newTask;
+
+    // Checkbox Event
+    PH.addEventListener("change", function () {
+
+        SPAN.classList.toggle(
+            "text-decoration-line-through",
+            PH.checked
+        );
+
+        SPAN.classList.toggle(
+            "text-secondary",
+            PH.checked
+        );
+
+        saveTasks();
+        updateCount();
+
+    });
+
+    LI_DIV.append(PH, SPAN);
+
+    // Create Buttons DIV
+    const DIV = document.createElement("div");
+
+    DIV.classList.add("d-flex", "gap-2");
+
+    // Edit Button
+    const BUTTON_EDIT = document.createElement("button");
+
+    BUTTON_EDIT.classList.add(
+        "btn",
+        "btn-primary",
+        "btn-sm"
+    );
+
+    BUTTON_EDIT.textContent = "Edit";
+
+    BUTTON_EDIT.onclick = function () {
+
+        taskInput.value = SPAN.textContent;
+
+        editingTask = LI;
+
+        document.getElementById("addTask").textContent = "Update Task";
+
+        taskInput.focus();
+
+    };
+
+    // Delete Button
+    const BUTTON_DELETE = document.createElement("button");
+
+    BUTTON_DELETE.classList.add(
+        "btn",
+        "btn-danger",
+        "btn-sm"
+    );
+
+    BUTTON_DELETE.textContent = "Delete";
+
+    BUTTON_DELETE.onclick = function () {
+
+        if (editingTask === LI) {
+
+            editingTask = null;
+
+            document.getElementById("addTask").textContent = "Add Task";
+
+            taskInput.value = "";
+
+        }
+
+        LI.remove();
+
+        saveTasks();
+        updateCount();
+
+    };
+
+    DIV.append(BUTTON_EDIT, BUTTON_DELETE);
+
+    LI.append(LI_DIV, DIV);
+
+    document.getElementById("taskList").appendChild(LI);
+
+    taskInput.value = "";
+
+    saveTasks();
+    updateCount();
+
+}
+
+
+// Save Tasks in Local Storage
+function saveTasks() {
+
+    const tasks = [];
+
+    document.querySelectorAll("#taskList li").forEach(function (LI) {
+
+        tasks.push({
+
+            text: LI.querySelector("span").textContent,
+
+            completed: LI.querySelector("input").checked
+
+        });
+
+    });
+
+    localStorage.setItem("myTasks", JSON.stringify(tasks));
+
+}
+
+
+// Load Tasks from Local Storage
+function loadTasks() {
+
+    const savedTasks = JSON.parse(
+        localStorage.getItem("myTasks")
+    ) || [];
+
+    savedTasks.forEach(function (task) {
+
+        const taskInput = document.getElementById("taskInput");
+
+        taskInput.value = task.text;
+
+        addTask();
+
+        const lastTask = document.querySelector(
+            "#taskList li:last-child"
+        );
+
+        const checkbox = lastTask.querySelector("input");
+
+        checkbox.checked = task.completed;
+
+        checkbox.dispatchEvent(new Event("change"));
+
+    });
+
+    document.getElementById("taskInput").value = "";
+
+}
+
+
+// Update Task Count
+function updateCount() {
+
+    const taskList = document.getElementById("taskList");
+
+    const allTasks = taskList.querySelectorAll("li");
+
+    const completedTasks = taskList.querySelectorAll(
+        'input[type="checkbox"]:checked'
+    );
+
+    const total = allTasks.length;
+
+    const completed = completedTasks.length;
+
+    const pending = total - completed;
+
+    document.getElementById("totalTask").textContent = total;
+
+    document.getElementById("complete").textContent = completed;
+
+    document.getElementById("pending").textContent = pending;
+
+}
+
+
+// Enter Key Event
+document.getElementById("taskInput").addEventListener(
+    "keydown",
+    function (event) {
+
+        if (event.key === "Enter") {
+
+            addTask();
+
+        }
+
+    }
+);
+
+
+// Load Saved Tasks When Page Opens
+loadTasks();
+
+updateCount();
 

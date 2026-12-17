@@ -24,6 +24,7 @@ localStorage.setItem("myName", "RohitKushwah");
 localStorage.setItem("your name","sujal")
 
 const getLSData = localStorage.getItem("myNewData");
-localStorage.removeItem("your")
+localStorage.removeItem("your name");
+
 
 document.querySelector("body").appendChild((document.createElement("div").innerText =getLSData));

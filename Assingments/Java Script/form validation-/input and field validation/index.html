@@ -12,14 +12,45 @@
     <div class="part 1">
       <label for="studentAge">Student age:</label>
       <input type="number" name="studentAge" id="studentAge" />
+      <br><br>
 
       <button type="button" id="checkAge">Check age</button>
     </div>
+    <br><br>
 
     <div class="part 2">
         <label for="quantity">Quntity (1-10):</label>
-        <input type="number" name="quantity" id="quantity">
+        <input type="number" name="quantity" id="quantity" min="1" max="10">
     </div>
+    <br><br>
+
+    <div class="part2">
+      <label for="username">Username:</label>
+      <input type="text" name="username" id="username">
+    </div>
+
+    <br><br><br>
+    <hr>
+
+
+    <h1>Assignment 2</h1>
+    <h2>RICR Student Score and Registration Code Validator</h2>
+
+    <form name="scoreForm" id="scoreForm">
+      <label for="studentMarks">Student Marks:</label>
+      <input type="number" name="studentMarks" id="studentMarks" min="0" max="100">
+      <br><br>
+
+      <label for="attendance">Attendance:</label>
+      <input type="number" name="attendance" id="attendance" min="0" max="100">
+
+      <br><br>
+      
+      <label for="code">Registration code</label>
+      <input type="text" name="code" id="code">
+
+      <button type="button" onclick="checkForm()">Check Form</button>
+    </form>
 
     <script src="script.js"></script>
   </body>

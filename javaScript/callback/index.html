@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Callback</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    />
+</head>
+<body>
+    <header>
+        <div class="container-fluid bg-info p-3 fs-3 fw-bolder fst-italic text-center">MY CALCULATOR</div>
+    </header>
+    <section class="border-2 border border-danger bg-light m-5 p-5 text-center">
+        <div class="">
+            <label for="first">Enter your first number:</label>
+            <input class="" type="number" name="first" id="first">
+        </div>
+        <br>
+        <div class="">
+            <label for="second">Enter your second number:</label>
+            <input class="" type="number" name="second" id="second">
+        </div>
+        <br>
+        <input type="text" class="form-label w-25 text-center" name="operation" id="operation" placeholder="Which operation are perform">
+        <br>
+
+        <button class="btn btn-primary shadow " onclick="check()">Calculate</button>
+
+        <br>
+        <div id="ans" class="container-sm border p-3 mt-3"></div>
+    </section>
+
+    
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
