@@ -10,6 +10,9 @@ import CompanyCard from './component/CompanyCards'
 const App = () => {
   return (
     <>
+
+    {/* ******----this is first card---********* */}
+
     {/* <div className="text-center text-4xl bg-orange-300 p-3">
         <h2>Shoping Adda</h2>
     </div>
@@ -25,7 +28,11 @@ const App = () => {
       
     </div> */}
 
-    <CompanyCard/>
+    {/* ***---- This is CompanyCard---******* */}
+
+    <div>
+      <CompanyCard/>
+    </div>
     </>
   )
 }
